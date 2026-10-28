@@ -5391,6 +5391,10 @@ button {
   border-right: 1px solid var(--line-soft);
 }
 
+.about-contact__item:last-of-type {
+  border-right: 0;
+}
+
 .about-contact__item > span {
   display: block;
   color: var(--brass);
@@ -5427,8 +5431,8 @@ button {
 .about-contact__item address,
 .about-contact__item p {
   margin-top: 0.9rem;
-  color: var(--muted);
-  font-size: 0.82rem;
+  color: var(--ink-2);
+  font-size: 0.88rem;
   line-height: 1.65;
   font-style: normal;
 }
@@ -7223,10 +7227,19 @@ a.contact-detail__value:hover {
 }
 
 .contact-page__details-footer > p {
-  color: var(--muted);
-  font-size: 0.75rem;
-  line-height: 1.5;
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  line-height: 1.55;
   text-align: right;
+}
+
+.contact-page__hours span {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--brass);
+  font: 600 0.62rem/1 var(--font-sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
 /* form */

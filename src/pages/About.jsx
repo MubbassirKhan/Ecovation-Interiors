@@ -280,7 +280,7 @@ export default function About() {
             </div>
             <div className="about-contact__item">
               <span>Business hours</span>
-              <p>Monday - Friday<br />9:00 AM - 6:00 PM IST</p>
+              <p>{CONTACT.businessHours}</p>
             </div>
             <a className="about-contact__whatsapp" href={CONTACT.whatsappHref} target="_blank" rel="noreferrer">
               Chat with our team <span aria-hidden="true">↗</span>

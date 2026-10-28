@@ -1,14 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import Reveal from './Reveal';
 import { onImgError } from '../utils/image';
 
-/**
- * Projects — Featured projects showcase.
- * Clean tabbed/card layout — no sticky or fixed positioning.
- * Projects are shown in a featured card + thumbnail grid layout.
- */
 export default function Projects({ projects }) {
   const [active, setActive] = useState(0);
   const featured = projects[active];
@@ -16,7 +10,6 @@ export default function Projects({ projects }) {
   return (
     <section className="projects-new" id="work" aria-label="Selected work">
       <div className="container">
-        {/* Section header */}
         <div className="projects-new__head">
           <Reveal>
             <p className="kicker">
@@ -31,9 +24,7 @@ export default function Projects({ projects }) {
           </Reveal>
         </div>
 
-        {/* Main featured display */}
         <div className="projects-new__showcase">
-          {/* Left: image */}
           <div className="projects-new__media-col">
             <AnimatePresence mode="wait">
               <motion.div
@@ -58,7 +49,6 @@ export default function Projects({ projects }) {
             </AnimatePresence>
           </div>
 
-          {/* Right: content */}
           <div className="projects-new__info-col">
             <AnimatePresence mode="wait">
               <motion.div
@@ -78,16 +68,10 @@ export default function Projects({ projects }) {
                 <ul className="projects-new__meta">
                   <li>{featured.category}</li>
                   <li>{featured.location}</li>
-                  {featured.year && featured.year !== '—' && <li>{featured.year}</li>}
-                  {featured.area && featured.area !== '—' && <li>{featured.area}</li>}
                 </ul>
-                <Link className="projects-new__link" to={`/projects/${featured.slug}`}>
-                  View project <span aria-hidden="true">→</span>
-                </Link>
               </motion.div>
             </AnimatePresence>
 
-            {/* Thumbnail selector grid */}
             <div className="projects-new__thumbs" role="list">
               {projects.map((p, i) => (
                 <button
@@ -96,6 +80,7 @@ export default function Projects({ projects }) {
                   onClick={() => setActive(i)}
                   aria-label={`View project: ${p.title}`}
                   role="listitem"
+                  type="button"
                 >
                   <img
                     src={p.heroImage}
@@ -120,15 +105,6 @@ export default function Projects({ projects }) {
             </div>
           </div>
         </div>
-
-        {/* View all CTA */}
-        <Reveal>
-          <div className="projects-new__footer">
-            <Link className="link-arrow" to="/projects">
-              View all projects <span>→</span>
-            </Link>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

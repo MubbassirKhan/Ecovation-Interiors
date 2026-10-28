@@ -203,7 +203,7 @@ export default function Contact() {
               <a className="contact-page__whatsapp" href={CONTACT.whatsappHref} target="_blank" rel="noreferrer">
                 Chat with our team <span aria-hidden="true">↗</span>
               </a>
-              <p>Monday - Friday<br />9:00 AM - 6:00 PM IST</p>
+              <p className="contact-page__hours"><span>Business hours</span>{CONTACT.businessHours}</p>
             </div>
           </Reveal>
 

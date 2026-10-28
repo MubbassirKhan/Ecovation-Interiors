@@ -16,12 +16,6 @@ export const IMAGES = {
   studioSmall: local('workspace/work2.jpg'),
   contact: local('workspace/work3.jpg'),
   contactHero: local('workspace/contact-hero-hd.png'),
-  projectOpenOffice: local('projects/open-office.jpeg'),
-  projectMeetingRoom: local('projects/meeting-room.jpeg'),
-  projectCollaboration: local('projects/collaboration-zone.jpeg'),
-  projectReception: local('projects/reception.jpeg'),
-  projectBreakoutSpace: local('projects/breakout-space.jpeg'),
-  projectWorkspaceInterior: local('projects/workspace-interior.jpeg'),
   workspaceDetailOne: local('workspace/work8.jpg'),
   workspaceDetailTwo: local('workspace/work9.jpg'),
   // Workspaces page / acoustic pages

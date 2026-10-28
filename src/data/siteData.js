@@ -27,6 +27,7 @@ export const CONTACT = {
   addressLine2: '650, 10th A Cross Road, West of Chord Road, 2nd Stage, 4th B Main, Stage 2, Mahalakshmi Layout, Bengaluru - 560082',
   address: '2nd Floor, Building No. #651, Agumbe, Arpitha Narayan Studio, 650, 10th A Cross Road, West of Chord Road, 2nd Stage, 4th B Main, Stage 2, Mahalakshmi Layout, Bengaluru - 560082',
   region: 'Karnataka, India',
+  businessHours: 'Monday - Saturday, 10:00 AM - 7:00 PM IST',
 };
 
 export const NAVIGATION = [
@@ -40,7 +41,7 @@ export const NAVIGATION = [
       { label: 'Acoustic Panels', to: '/acoustic-panels' },
     ]
   },
-  { label: 'Projects', to: '/projects' },
+
   { label: 'Contact', to: '/contact' },
 ];
 
