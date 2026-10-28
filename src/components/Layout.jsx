@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import ScrollToTopButton from './ScrollToTopButton';
+import WhatsappButton from './WhatsappButton';
 
 /**
  * Layout — fixed nav + routed page + footer.
@@ -40,6 +41,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <WhatsappButton />
       <ScrollToTopButton />
     </div>
   );

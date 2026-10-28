@@ -78,6 +78,8 @@
   .workspace-button,
   .footer__contact-actions a,
   .footer__whatsapp,
+  .whatsapp-float,
+  .whatsapp-float,
   .scroll-top,
   .image-viewer__close,
   .image-viewer__nav
@@ -111,6 +113,7 @@ select {
   box-shadow: var(--clay-lift-small);
 }
 
+.whatsapp-float,
 .scroll-top {
   box-shadow: var(--clay-lift);
 }
