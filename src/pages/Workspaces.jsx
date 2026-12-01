@@ -131,7 +131,8 @@ export default function Workspaces() {
         </div>
         <div className="workspace-capabilities">
           {CAPABILITIES.map(([title, body], index) => (
-            <Reveal className="workspace-capability" key={title} delay={index * 0.05}>
+            <Reveal className="workspace-capability" key={title} delay={index * 0.045} y={16} duration={0.65}>
+              <span className="workspace-capability__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <div><h3>{title}</h3><p>{body}</p></div><b aria-hidden="true">↗</b>
             </Reveal>
           ))}
@@ -167,11 +168,17 @@ export default function Workspaces() {
         </div>
       )}
 
-      <section className="workspace-solutions">
+      <section className="workspace-solutions workspace-solutions--workspaces">
         <div className="container">
           <Reveal><p className="kicker"><span className="kicker__dot" aria-hidden="true" />Zone by zone</p><h2>Workspace <em>solutions</em></h2></Reveal>
           <div className="workspace-solutions__grid">
-            {SOLUTIONS.map(([, title, body], index) => <Reveal className="workspace-solution" key={title} delay={index * 0.04}><div><h3>{title}</h3><p>{body}</p></div><b aria-hidden="true">↗</b></Reveal>)}
+            {SOLUTIONS.map(([number, title, body], index) => (
+              <Reveal className="workspace-solution" key={title} delay={index * 0.045} y={16} duration={0.65}>
+                <span className="workspace-solution__number" aria-hidden="true">{number}</span>
+                <div><h3>{title}</h3><p>{body}</p></div>
+                <b aria-hidden="true">↗</b>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>

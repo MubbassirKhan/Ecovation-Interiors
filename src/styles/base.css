@@ -3086,7 +3086,7 @@ button {
 .workspace-about__intro > p { width: 100%; max-width: none; margin-top: 2rem; color: var(--ink-2); font-size: 1.05rem; line-height: 1.7; text-align: justify; }
 .workspace-about__copy { display: grid; gap: 1rem; width: 100%; max-width: none; margin-top: 2rem; color: var(--ink-2); font-size: 1.05rem; line-height: 1.75; }
 .workspace-about__copy p { width: 100%; margin: 0; text-align: justify; }
-.workspace-capabilities { padding: .4rem 1.5rem; border: 1px solid var(--line-soft); background: linear-gradient(135deg, rgba(255, 255, 255, 0.025), rgba(13, 12, 11, 0.2) 55%, rgba(189, 154, 98, 0.045)); box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.16); }
+.workspace-capabilities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; align-content: start; padding: 0; border: 0; background: none; box-shadow: none; }
 .workspace-capability, .workspace-solution { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.1rem; align-items: start; padding: 1.25rem 0; border-bottom: 1px solid var(--line-soft); transition: padding .35s var(--ease-out), color .35s ease; }
 .workspace-capability:last-child { border-bottom: 0; }
 .workspace-capability:hover, .workspace-solution:hover { padding-inline: .8rem; color: var(--brass); }
@@ -3094,6 +3094,23 @@ button {
 .workspace-capability p, .workspace-solution p { width: 100%; max-width: none; margin-top: .45rem; color: var(--muted); font-size: .85rem; line-height: 1.55; text-align: justify; }
 .workspace-capability b, .workspace-solution b { color: var(--brass); font-size: 1.1rem; font-weight: 400; opacity: 0; transform: translateX(-.4rem); transition: .35s var(--ease-out); }
 .workspace-capability:hover b, .workspace-solution:hover b { opacity: 1; transform: translateX(0); }
+
+.workspace-about .workspace-capability {
+  grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+  gap: .65rem;
+  min-height: 10.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .035), rgba(189, 154, 98, .025));
+  transition: transform .4s var(--ease-out), border-color .3s ease, box-shadow .4s var(--ease-out), color .3s ease;
+}
+.workspace-about .workspace-capability:hover { padding-inline: 1.25rem; border-color: rgba(189, 154, 98, .45); color: var(--ink); transform: translateY(-3px); }
+.workspace-capability__index { color: var(--brass); font: 500 .7rem/1.5 var(--font-sans); }
+.workspace-about .workspace-capability h3 { font-size: 1.28rem; }
+.workspace-about .workspace-capability p { font-size: .8rem; text-align: left; }
+.workspace-about .workspace-capability b { opacity: 1; transform: none; }
+.workspace-about .workspace-capability:hover b { transform: translate(2px, -2px); }
 
 .workspace-story { padding: clamp(2rem, 7vw, 7rem) clamp(1rem, 4vw, 3rem) var(--sect-pad); background: linear-gradient(135deg, #080706 0%, #120d0a 54%, #050404 100%); }
 .workspace-story img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
@@ -3121,7 +3138,31 @@ button {
 
 .workspace-solutions { padding-block: var(--sect-pad); background: var(--bg-soft); border-block: 1px solid var(--line-soft); }
 .workspace-solutions__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 6vw, 7rem); margin-top: 4rem; }
-.workspace-solution { grid-template-columns: minmax(0, 1fr) auto; }
+.workspace-solutions--workspaces .workspace-solutions__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 3rem; }
+.workspace-solutions--workspaces .workspace-solution {
+  position: relative;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-content: start;
+  min-height: 6rem;
+  padding: .7rem 1rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .035), rgba(189, 154, 98, .025));
+  transition: transform .4s var(--ease-out), border-color .3s ease, box-shadow .4s var(--ease-out);
+}
+.workspace-solutions--workspaces .workspace-solution:hover { padding-inline: 1rem; border-color: rgba(189, 154, 98, .45); color: var(--ink); transform: translateY(-3px); }
+.workspace-solution__number { padding-top: .15rem; color: var(--brass); font: 500 .72rem/1.5 var(--font-sans); }
+.workspace-solutions--workspaces .workspace-solution h3 { font-size: 1.65rem; transition: color .3s ease; }
+.workspace-solutions--workspaces .workspace-solution:hover h3 { color: var(--brass); }
+.workspace-solutions--workspaces .workspace-solution p { max-width: 34ch; text-align: left; }
+.workspace-solutions--workspaces .workspace-solution b { opacity: 1; transform: none; transition: transform .3s var(--ease-out); }
+.workspace-solutions--workspaces .workspace-solution:hover b { transform: translate(2px, -2px); }
+.workspace-solutions--workspaces h2 { max-width: none; font-size: 5rem; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .workspace-solutions--workspaces h2 { font-size: 3.2rem; }
+}
 
 .workspace-signature {
   position: relative;
@@ -3226,6 +3267,9 @@ button {
 
   .workspace-story__grid { grid-template-columns: 1fr; }
 
+  .workspace-about .workspace-capabilities { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .workspace-about .workspace-capability { min-height: 8rem; }
+
   .workspace-about h2 span { white-space: normal; }
 
   .workspace-solutions__grid {
@@ -3233,6 +3277,11 @@ button {
     gap: 0;
     margin-top: 2.5rem;
   }
+
+  .workspace-solutions--workspaces .workspace-solutions__grid { gap: .75rem; margin-top: 2rem; }
+  .workspace-solutions--workspaces .workspace-solution { min-height: 6rem; padding: .7rem .8rem; }
+  .workspace-solutions--workspaces .workspace-solution:hover { padding-inline: .8rem; }
+  .workspace-solutions--workspaces h2 { font-size: 1.6rem; }
 
   .workspace-hero__inner,
   .workspace-about,
@@ -9019,10 +9068,10 @@ a.contact-detail__value:hover {
 .residential-hero .workspace-hero__inner h1 em { display: block; white-space: nowrap; }
 .residential-hero .workspace-hero__media img { object-position: center 48%; }
 .residential-intro { padding-block: clamp(4rem, 7vw, 7rem) clamp(2rem, 4vw, 3.5rem); gap: clamp(2rem, 6vw, 6rem); }
-.residential-intro .workspace-about__intro h2 { display: flex; flex-direction: column; width: min(100%, 11.5ch); max-width: 11.5ch; margin-top: 1rem; font-size: clamp(2.7rem, 3.4vw, 4.1rem); line-height: .8; letter-spacing: -.04em; }
+.residential-intro .workspace-about__intro h2 { display: flex; flex-direction: column; width: 100%; max-width: none; margin-top: 1rem; font-size: clamp(2.7rem, 3.4vw, 4.1rem); line-height: .96; letter-spacing: 0; }
 .residential-intro .workspace-about__intro h2 span,
 .residential-intro .workspace-about__intro h2 em { display: block; }
-.residential-intro h2 { max-width: 18ch; font-size: clamp(2.6rem, 4vw, 4.2rem); line-height: .96; }
+.residential-intro h2 { max-width: none; font-size: clamp(2.6rem, 4vw, 4.2rem); line-height: .96; }
 .residential-intro__copy { padding-top: clamp(1rem, 3vw, 2.5rem); }
 .residential-intro__copy p { max-width: 38ch; color: var(--ink-2); font-size: 1.05rem; line-height: 1.7; }
 .residential-composition { padding-bottom: var(--sect-pad); }
@@ -9076,9 +9125,34 @@ a.contact-detail__value:hover {
 .residential-cta .container > div > p:not(.kicker) { max-width: 40rem; margin-top: 1.5rem; color: var(--ink-2); }
 .residential-cta .workspace-hero__actions { margin-top: 2rem; }
 .residential-spaces .container { display: block; }
-.residential-spaces .workspace-solutions__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.residential-spaces .workspace-solutions__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
 .residential-approach .container { display: block; }
-.residential-approach .workspace-solutions__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.residential-approach .workspace-solutions__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.residential-spaces .workspace-solution,
+.residential-approach .workspace-solution {
+  position: relative;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-content: start;
+  min-height: 6rem;
+  padding: .7rem 1rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .035), rgba(189, 154, 98, .025));
+  transition: transform .4s var(--ease-out), border-color .3s ease, box-shadow .4s var(--ease-out);
+}
+.residential-spaces .workspace-solution:hover,
+.residential-approach .workspace-solution:hover { padding-inline: 1rem; border-color: rgba(189, 154, 98, .45); color: var(--ink); transform: translateY(-3px); }
+.residential-spaces .workspace-solution h3,
+.residential-approach .workspace-solution h3 { font-size: 1.45rem; transition: color .3s ease; }
+.residential-spaces .workspace-solution:hover h3,
+.residential-approach .workspace-solution:hover h3 { color: var(--brass); }
+.residential-spaces .workspace-solution p,
+.residential-approach .workspace-solution p { max-width: 34ch; margin-top: .45rem; font-size: .85rem; line-height: 1.55; text-align: left; }
+.residential-spaces .workspace-solution b,
+.residential-approach .workspace-solution b { opacity: 1; transform: none; transition: transform .3s var(--ease-out); }
+.residential-spaces .workspace-solution:hover b,
+.residential-approach .workspace-solution:hover b { transform: translate(2px, -2px); }
 
 @media (min-width: 901px) {
   .residential-spaces h2 { max-width: none; font-size: clamp(3.2rem, 5.5vw, 6rem); white-space: nowrap; }
@@ -9106,8 +9180,8 @@ a.contact-detail__value:hover {
   .residential-hero .workspace-hero__inner h1 em { white-space: normal; }
   .residential-intro__copy { padding-top: 0; }
   .residential-intro { gap: 1.25rem; }
-  .residential-intro .workspace-about__intro h2 { width: min(100%, 9.5ch); max-width: 9.5ch; font-size: clamp(2.1rem, 8.6vw, 3.2rem); line-height: .82; }
-  .residential-intro h2 { max-width: 9.5ch; font-size: clamp(2.05rem, 8.6vw, 3.2rem); line-height: .92; }
+  .residential-intro .workspace-about__intro h2 { width: 100%; max-width: none; font-size: clamp(2.1rem, 8.6vw, 3.2rem); line-height: .96; }
+  .residential-intro h2 { max-width: none; font-size: clamp(2.05rem, 8.6vw, 3.2rem); line-height: .96; }
   .residential-composition { padding-bottom: 5rem; }
   .residential-composition__grid { grid-template-columns: 1fr; gap: .8rem; }
   .residential-features { gap: 3rem; padding-bottom: 5rem; }
@@ -9115,7 +9189,11 @@ a.contact-detail__value:hover {
   .residential-feature--flip img { order: 0; }
   .residential-feature img { aspect-ratio: 4 / 3; }
   .residential-feature h2 { font-size: clamp(2.1rem, 10vw, 3.4rem); }
-  .residential-spaces .workspace-solutions__grid { grid-template-columns: 1fr; margin-top: 2.5rem; }
+  .residential-spaces .workspace-solutions__grid { grid-template-columns: 1fr; gap: .75rem; margin-top: 2.5rem; }
+  .residential-spaces .workspace-solution,
+  .residential-approach .workspace-solution { min-height: 6rem; padding: .7rem .8rem; }
+  .residential-spaces .workspace-solution:hover,
+  .residential-approach .workspace-solution:hover { padding-inline: .8rem; }
   .residential-gallery, .residential-why, .residential-cta { padding-block: 5rem; }
   .residential-gallery h2, .residential-why h2, .residential-cta h2 { font-size: clamp(2.6rem, 12vw, 4.3rem); }
   .residential-why { gap: 2rem; }
@@ -9123,7 +9201,7 @@ a.contact-detail__value:hover {
   .residential-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: 2.5rem; }
   .residential-gallery__item, .residential-gallery__item--1, .residential-gallery__item--2 { grid-column: auto; grid-row: auto; aspect-ratio: 1.2 / 1; }
   .residential-gallery__item--1 { grid-column: span 2; aspect-ratio: 2.1 / 1; }
-  .residential-approach .workspace-solutions__grid { grid-template-columns: 1fr; margin-top: 2.5rem; }
+  .residential-approach .workspace-solutions__grid { grid-template-columns: 1fr; gap: .75rem; margin-top: 2.5rem; }
   .residential-cta .workspace-hero__actions { width: 100%; flex-direction: column; align-items: stretch; }
   .residential-cta .workspace-button { width: 100%; justify-content: center; }
 }

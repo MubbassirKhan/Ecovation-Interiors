@@ -123,8 +123,8 @@ function IntroSection() {
         <Reveal>
           <p className="kicker"><span className="kicker__dot" aria-hidden="true" />Residential philosophy</p>
           <h2>
-            <span className="residential-intro__line">The same principles that</span>
-            <span className="residential-intro__line">make offices calm</span>
+            <span className="residential-intro__line">The same principles</span>
+            <span className="residential-intro__line">that make offices calm</span>
             <span className="residential-intro__line residential-intro__line--em"><em>make homes better, too.</em></span>
           </h2>
         </Reveal>
@@ -158,7 +158,13 @@ function SpacesSection() {
       <div className="container">
         <Reveal><p className="kicker"><span className="kicker__dot" aria-hidden="true" />What we design</p><h2>Spaces designed <em>around everyday living.</em></h2></Reveal>
         <div className="workspace-solutions__grid">
-            {RESIDENTIAL_SPACES.map(([title, body], index) => <Reveal className="workspace-solution" key={title} delay={index * 0.04}><div><h3>{title}</h3><p>{body}</p></div><b aria-hidden="true">↗</b></Reveal>)}
+            {RESIDENTIAL_SPACES.map(([title, body], index) => (
+              <Reveal className="workspace-solution" key={title} delay={index * 0.045} y={16} duration={0.65}>
+                <span className="workspace-solution__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <div><h3>{title}</h3><p>{body}</p></div>
+                <b aria-hidden="true">↗</b>
+              </Reveal>
+            ))}
         </div>
       </div>
     </section>
@@ -182,7 +188,13 @@ function ApproachSection() {
       <div className="container">
         <Reveal><p className="kicker"><span className="kicker__dot" aria-hidden="true" />Our design approach</p><h2>Thoughtful design <em>in every detail.</em></h2></Reveal>
         <div className="workspace-solutions__grid">
-          {DESIGN_APPROACH.map(([title, body], index) => <Reveal className="workspace-solution" key={title} delay={index * 0.04}><div><h3>{title}</h3><p>{body}</p></div><b aria-hidden="true">↗</b></Reveal>)}
+          {DESIGN_APPROACH.map(([title, body], index) => (
+            <Reveal className="workspace-solution" key={title} delay={index * 0.045} y={16} duration={0.65}>
+              <span className="workspace-solution__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <div><h3>{title}</h3><p>{body}</p></div>
+              <b aria-hidden="true">↗</b>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
