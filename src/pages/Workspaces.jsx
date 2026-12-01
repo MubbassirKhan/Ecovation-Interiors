@@ -24,12 +24,12 @@ const SOLUTIONS = [
 ];
 
 const STORY_IMAGES = [
-  [IMAGES.projectOpenOffice, 'Modern glass-partition workspace'],
-  [IMAGES.projectMeetingRoom, 'Executive meeting room'],
-  [IMAGES.projectCollaboration, 'Collaborative workspace'],
-  [IMAGES.projectReception, 'Elegant lounge area'],
-  [IMAGES.projectBreakoutSpace, 'Breakout workspace'],
-  [IMAGES.projectWorkspaceInterior, 'Warm open-plan workspace'],
+  [IMAGES.openOffice, 'Modern glass-partition workspace'],
+  [IMAGES.meetingRoom, 'Executive meeting room'],
+  [IMAGES.collaboration, 'Collaborative workspace'],
+  [IMAGES.reception, 'Elegant lounge area'],
+  [IMAGES.breakoutSpace, 'Breakout workspace'],
+  [IMAGES.workspaceInterior, 'Warm open-plan workspace'],
 ];
 
 export default function Workspaces() {

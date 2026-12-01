@@ -23,6 +23,8 @@ export const IMAGES = {
   meetingRoom: local('workspace/work4.jpg'),
   collaboration: local('workspace/work5.jpg'),
   reception: local('workspace/work6.jpg'),
+  breakoutSpace: local('workspace/work13.jpg'),
+  workspaceInterior: local('workspace/work10.jpg'),
   acousticPanels: local('acoustic-panels/cards.jpg'),
   acousticHero: local('acoustic-panels/ceiling2.webp'),
   baffles: local('acoustic-panels/ceiling1.webp'),
